@@ -1,0 +1,30 @@
+name: WatchTranslate
+options:
+  bundleIdPrefix: com.custom.watchtranslate
+  deploymentTarget:
+    iOS: "15.0"
+    watchOS: "8.0"
+targets:
+  WatchTranslate:
+    type: application
+    platform: iOS
+    sources: [iOSApp]
+    settings:
+      base:
+        INFOPLIST_KEY_CFBundleDisplayName: "Dịch Watch"
+        PRODUCT_BUNDLE_IDENTIFIER: com.custom.watchtranslate
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: WatchTranslate Watch App
+
+  WatchTranslate Watch App:
+    type: application
+    platform: watchOS
+    sources: [WatchApp]
+    settings:
+      base:
+        INFOPLIST_KEY_CFBundleDisplayName: "Dịch Anh-Việt"
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.custom.watchtranslate
+        PRODUCT_BUNDLE_IDENTIFIER: com.custom.watchtranslate.watchkitapp
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
