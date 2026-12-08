@@ -19,7 +19,7 @@ jobs:
       - name: Generate Xcode Project
         run: xcodegen generate
 
-      - name: Build iOS and Watch App
+      - name: Build iOS App
         run: |
           xcodebuild -project WatchTranslate.xcodeproj \
             -scheme WatchTranslate \
@@ -30,10 +30,26 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY=""
 
+      - name: Build Watch App
+        run: |
+          xcodebuild -project WatchTranslate.xcodeproj \
+            -scheme "WatchTranslate Watch App" \
+            -configuration Release \
+            -sdk watchos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
       - name: Package IPA
         run: |
-          mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/WatchTranslate.app Payload/
+          rm -rf Payload WatchTranslate.ipa
+          mkdir -p Payload/WatchTranslate.app/Watch
+          cp -r build/Build/Products/Release-iphoneos/WatchTranslate.app/* Payload/WatchTranslate.app/
+          WATCH_APP=$(find build/Build/Products/Release-watchos -name "*.app" -maxdepth 1 | head -n 1)
+          if [ -n "$WATCH_APP" ]; then
+            cp -r "$WATCH_APP" Payload/WatchTranslate.app/Watch/
+          fi
           zip -r WatchTranslate.ipa Payload
 
       - name: Upload IPA Artifact
