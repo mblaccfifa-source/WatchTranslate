@@ -24,7 +24,7 @@ targets:
         embed: true
 
   WatchTranslate Watch App:
-    type: application.watchapp2
+    type: application
     platform: watchOS
     sources:
       - WatchApp
@@ -34,13 +34,9 @@ targets:
         CFBundleDisplayName: Dịch Anh-Việt
         CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
         CFBundleName: $(PRODUCT_NAME)
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "1"
         WKWatchKitApp: true
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.custom.watchtranslate
-        UISupportedInterfaceOrientations:
-          - UIInterfaceOrientationPortrait
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.custom.watchtranslate.watchkitapp
