@@ -19,7 +19,7 @@ jobs:
       - name: Generate Xcode Project
         run: xcodegen generate
 
-      - name: Build iOS + Watch App
+      - name: Build iOS and Watch App
         run: |
           xcodebuild -project WatchTranslate.xcodeproj \
             -scheme WatchTranslate \
