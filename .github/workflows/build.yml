@@ -19,10 +19,21 @@ jobs:
         run: xcodegen generate
 
       - name: Build iOS + Watch App (Unsigned)
-        run: xcodebuild -project WatchTranslate.xcodeproj -scheme WatchTranslate -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+        run: |
+          xcodebuild -project WatchTranslate.xcodeproj \
+            -scheme WatchTranslate \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
 
       - name: Package IPA
-        run: mkdir -p Payload 
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/WatchTranslate.app Payload/
+          zip -r WatchTranslate.ipa Payload
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
