@@ -3,7 +3,8 @@ name: Build Watch IPA
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -18,7 +19,7 @@ jobs:
       - name: Generate Xcode Project
         run: xcodegen generate
 
-      - name: Build iOS + Watch App (Unsigned)
+      - name: Build iOS + Watch App
         run: |
           xcodebuild -project WatchTranslate.xcodeproj \
             -scheme WatchTranslate \
